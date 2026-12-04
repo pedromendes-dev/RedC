@@ -166,8 +166,8 @@ class Parser:
 
     def _tipo(self):
         # tipo → "inteiro" | "real" | "texto" | "logico"
-        #      | IDENTIFICADOR                              (registro)
-        #      | "[" tipo [ ";" LITERAL_INTEIRO ] "]"    (array com tamanho; lista sem)
+        #      | IDENTIFICADOR                         (registro)
+        #      | "[" tipo [ ";" LITERAL_INTEIRO ] "]"  (array com tamanho; lista sem)
         if self._verifica(*TIPOS):
             return self._avancar().lexema
         if self._verifica(T.IDENTIFICADOR):
