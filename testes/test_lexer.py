@@ -25,13 +25,13 @@ class TestValidos(unittest.TestCase):
     def test_declaracao(self):
         self.assertEqual(
             tipos("seja n :: inteiro = 5;"),
-            [T.SEJA, T.IDENT, T.TIPO, T.INTEIRO, T.ATRIB, T.LIT_INTEIRO,
-             T.PONTO_VIRGULA, T.EOF],
+            [T.SEJA, T.IDENTIFICADOR, T.ANOTACAO_TIPO, T.INTEIRO, T.ATRIBUICAO, T.LITERAL_INTEIRO,
+             T.PONTO_VIRGULA, T.FIM_ARQUIVO],
         )
 
     def test_palavra_reservada_vs_identificador(self):
         toks = analisar("se senao sena seja2")
-        self.assertEqual([t.tipo for t in toks[:-1]], [T.SE, T.SENAO, T.IDENT, T.IDENT])
+        self.assertEqual([t.tipo for t in toks[:-1]], [T.SE, T.SENAO, T.IDENTIFICADOR, T.IDENTIFICADOR])
 
     def test_literais(self):
         toks = analisar('35 3.14 "olá" verdadeiro falso')
@@ -46,29 +46,29 @@ class TestValidos(unittest.TestCase):
     def test_operadores_de_dois_caracteres(self):
         self.assertEqual(
             tipos("== != <= >= :: = < >")[:-1],
-            [T.IGUAL, T.DIFERENTE, T.MENOR_IGUAL, T.MAIOR_IGUAL, T.TIPO,
-             T.ATRIB, T.MENOR, T.MAIOR],
+            [T.IGUAL, T.DIFERENTE, T.MENOR_IGUAL, T.MAIOR_IGUAL, T.ANOTACAO_TIPO,
+             T.ATRIBUICAO, T.MENOR, T.MAIOR],
         )
 
     def test_delimitadores(self):
         self.assertEqual(
             tipos("; , ( ) { } [ ] .")[:-1],
-            [T.PONTO_VIRGULA, T.VIRGULA, T.ABRE_PAR, T.FECHA_PAR, T.ABRE_CHAVE,
-             T.FECHA_CHAVE, T.ABRE_COL, T.FECHA_COL, T.PONTO],
+            [T.PONTO_VIRGULA, T.VIRGULA, T.ABRE_PARENTESE, T.FECHA_PARENTESE, T.ABRE_CHAVE,
+             T.FECHA_CHAVE, T.ABRE_COLCHETE, T.FECHA_COLCHETE, T.PONTO],
         )
 
     def test_ponto_de_campo_nao_vira_real(self):
-        self.assertEqual(tipos("aluno.nota")[:-1], [T.IDENT, T.PONTO, T.IDENT])
+        self.assertEqual(tipos("aluno.nota")[:-1], [T.IDENTIFICADOR, T.PONTO, T.IDENTIFICADOR])
 
     def test_array_com_tamanho(self):
         self.assertEqual(
             tipos("[inteiro; 3]")[:-1],
-            [T.ABRE_COL, T.INTEIRO, T.PONTO_VIRGULA, T.LIT_INTEIRO, T.FECHA_COL],
+            [T.ABRE_COLCHETE, T.INTEIRO, T.PONTO_VIRGULA, T.LITERAL_INTEIRO, T.FECHA_COLCHETE],
         )
 
     def test_comentario_ignorado(self):
         self.assertEqual(tipos("# nada aqui\nmostre(1); # fim")[:-1],
-                         [T.MOSTRE, T.ABRE_PAR, T.LIT_INTEIRO, T.FECHA_PAR,
+                         [T.MOSTRE, T.ABRE_PARENTESE, T.LITERAL_INTEIRO, T.FECHA_PARENTESE,
                           T.PONTO_VIRGULA])
 
     def test_linha_e_coluna(self):
@@ -81,7 +81,7 @@ class TestValidos(unittest.TestCase):
                      "condicao", "repeticao"]:
             with self.subTest(programa=nome):
                 fonte = (RAIZ / "programas" / f"{nome}.redc").read_text("utf-8")
-                self.assertEqual(analisar(fonte)[-1].tipo, T.EOF)
+                self.assertEqual(analisar(fonte)[-1].tipo, T.FIM_ARQUIVO)
 
 
 class TestErros(unittest.TestCase):

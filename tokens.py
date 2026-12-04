@@ -45,17 +45,17 @@ class TipoToken(Enum):
     NAO = auto()
 
     # --- Identificador e literais ---
-    IDENT = auto()        # nome de variável, função ou registro
-    LIT_INTEIRO = auto()  # 35
-    LIT_REAL = auto()     # 3.14
-    LIT_TEXTO = auto()    # "olá"
+    IDENTIFICADOR = auto()        # nome de variável, função ou registro
+    LITERAL_INTEIRO = auto()  # 35
+    LITERAL_REAL = auto()     # 3.14
+    LITERAL_TEXTO = auto()    # "olá"
 
     # --- Operadores aritméticos ---
     MAIS = auto()         # +
     MENOS = auto()        # -
-    MULT = auto()         # *
-    DIV = auto()          # /
-    MOD = auto()          # %
+    MULTIPLICACAO = auto()         # *
+    DIVISAO = auto()          # /
+    RESTO = auto()          # %
 
     # --- Operadores relacionais ---
     IGUAL = auto()        # ==
@@ -66,26 +66,26 @@ class TipoToken(Enum):
     MAIOR_IGUAL = auto()  # >=
 
     # --- Atribuição e tipo ---
-    ATRIB = auto()        # =
-    TIPO = auto()         # ::
+    ATRIBUICAO = auto()        # =
+    ANOTACAO_TIPO = auto()         # ::
 
     # --- Delimitadores ---
     PONTO_VIRGULA = auto()  # ;
     VIRGULA = auto()        # ,
-    ABRE_PAR = auto()       # (
-    FECHA_PAR = auto()      # )
+    ABRE_PARENTESE = auto()       # (
+    FECHA_PARENTESE = auto()      # )
     ABRE_CHAVE = auto()     # {
     FECHA_CHAVE = auto()    # }
-    ABRE_COL = auto()       # [
-    FECHA_COL = auto()      # ]
+    ABRE_COLCHETE = auto()       # [
+    FECHA_COLCHETE = auto()      # ]
     PONTO = auto()          # .
 
     # --- Controle ---
-    EOF = auto()            # fim do arquivo
+    FIM_ARQUIVO = auto()            # fim do arquivo
 
 
 # Lexema -> tipo do token. O lexer lê uma palavra e consulta este
-# dicionário: se encontrar, é palavra reservada; se não, é IDENT.
+# dicionário: se encontrar, é palavra reservada; se não, é IDENTIFICADOR.
 PALAVRAS_RESERVADAS = {
     "seja": TipoToken.SEJA,
     "inteiro": TipoToken.INTEIRO,
@@ -116,17 +116,17 @@ PALAVRAS_RESERVADAS = {
 SIMBOLOS_SIMPLES = {
     "+": TipoToken.MAIS,
     "-": TipoToken.MENOS,
-    "*": TipoToken.MULT,
-    "/": TipoToken.DIV,
-    "%": TipoToken.MOD,
+    "*": TipoToken.MULTIPLICACAO,
+    "/": TipoToken.DIVISAO,
+    "%": TipoToken.RESTO,
     ";": TipoToken.PONTO_VIRGULA,
     ",": TipoToken.VIRGULA,
-    "(": TipoToken.ABRE_PAR,
-    ")": TipoToken.FECHA_PAR,
+    "(": TipoToken.ABRE_PARENTESE,
+    ")": TipoToken.FECHA_PARENTESE,
     "{": TipoToken.ABRE_CHAVE,
     "}": TipoToken.FECHA_CHAVE,
-    "[": TipoToken.ABRE_COL,
-    "]": TipoToken.FECHA_COL,
+    "[": TipoToken.ABRE_COLCHETE,
+    "]": TipoToken.FECHA_COLCHETE,
     ".": TipoToken.PONTO,
 }
 
@@ -140,4 +140,4 @@ class Token:
     coluna: int
 
     def __str__(self) -> str:
-        return f"{self.linha}:{self.coluna}\t{self.tipo.name:<14} {self.lexema!r}"
+        return f"{self.linha}:{self.coluna}\t{self.tipo.name:<16} {self.lexema!r}"

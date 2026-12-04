@@ -79,7 +79,7 @@ class Lexer:
             else:
                 self._simbolo(linha, coluna)
 
-        self._adicionar(TipoToken.EOF, "", self.linha, self.coluna)
+        self._adicionar(TipoToken.FIM_ARQUIVO, "", self.linha, self.coluna)
         return self.tokens
 
     # ---------- reconhecedores ----------
@@ -103,7 +103,7 @@ class Lexer:
             )
 
         lexema = self.fonte[inicio:self.pos]
-        tipo = PALAVRAS_RESERVADAS.get(lexema, TipoToken.IDENT)
+        tipo = PALAVRAS_RESERVADAS.get(lexema, TipoToken.IDENTIFICADOR)
         self._adicionar(tipo, lexema, linha, coluna)
 
     def _numero(self, linha, coluna):
@@ -111,11 +111,11 @@ class Lexer:
         while _eh_digito(self._atual()):
             self._avancar()
 
-        tipo = TipoToken.LIT_INTEIRO
+        tipo = TipoToken.LITERAL_INTEIRO
         # '.' só faz parte do número se vier um dígito depois: '3.14' é real,
         # mas em 'v.campo' o ponto é acesso a campo.
         if self._atual() == "." and _eh_digito(self._proximo()):
-            tipo = TipoToken.LIT_REAL
+            tipo = TipoToken.LITERAL_REAL
             self._avancar()
             while _eh_digito(self._atual()):
                 self._avancar()
@@ -128,7 +128,7 @@ class Lexer:
             )
 
         lexema = self.fonte[inicio:self.pos]
-        valor = int(lexema) if tipo == TipoToken.LIT_INTEIRO else float(lexema)
+        valor = int(lexema) if tipo == TipoToken.LITERAL_INTEIRO else float(lexema)
         self._adicionar(tipo, lexema, linha, coluna, valor)
 
     def _texto(self, linha, coluna):
@@ -154,7 +154,7 @@ class Lexer:
             chars.append(self._avancar())
 
         lexema = self.fonte[inicio:self.pos]
-        self._adicionar(TipoToken.LIT_TEXTO, lexema, linha, coluna, "".join(chars))
+        self._adicionar(TipoToken.LITERAL_TEXTO, lexema, linha, coluna, "".join(chars))
 
     def _simbolo(self, linha, coluna):
         c = self._atual()
@@ -166,7 +166,7 @@ class Lexer:
             ("!", "="): TipoToken.DIFERENTE,
             ("<", "="): TipoToken.MENOR_IGUAL,
             (">", "="): TipoToken.MAIOR_IGUAL,
-            (":", ":"): TipoToken.TIPO,
+            (":", ":"): TipoToken.ANOTACAO_TIPO,
         }
         if (c, prox) in duplos:
             self._avancar()
@@ -174,7 +174,7 @@ class Lexer:
             self._adicionar(duplos[(c, prox)], c + prox, linha, coluna)
             return
 
-        unicos = {"=": TipoToken.ATRIB, "<": TipoToken.MENOR, ">": TipoToken.MAIOR}
+        unicos = {"=": TipoToken.ATRIBUICAO, "<": TipoToken.MENOR, ">": TipoToken.MAIOR}
         if c in unicos:
             self._avancar()
             self._adicionar(unicos[c], c, linha, coluna)

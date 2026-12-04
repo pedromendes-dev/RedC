@@ -65,7 +65,8 @@ def compilar(caminho: str, opcoes: set[str] = frozenset()) -> int:
     try:
         tokens = lexer.analisar(fonte)
         if "--tokens" in opcoes:
-            _secao("Tokens", "\n".join(str(t) for t in tokens))
+            _secao("Tokens", "LINHA:COL\tTIPO DO TOKEN    LEXEMA (texto lido)\n"
+                   + "\n".join(str(t) for t in tokens))
 
         arvore = parser.analisar(tokens)
         if "--ast" in opcoes:
